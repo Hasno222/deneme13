@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Süpürgelik Gönye Kesim Hesaplayıcı</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -13,143 +13,189 @@
     --text:#e6e8ee; --muted:#8b90a0; --accent:#3fb6ff; --accent-dim:#1c3a52;
     --danger:#ff6b6b;
   }
-  *{box-sizing:border-box;}
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{ margin:0; overscroll-behavior:none; }
   body{
-    margin:0; background:var(--bg); color:var(--text);
+    background:var(--bg); color:var(--text);
     font-family:'Inter',ui-sans-serif,system-ui,sans-serif;
     min-height:100vh;
   }
   header{
-    padding:18px 24px; border-bottom:1px solid var(--line);
-    display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;
+    padding:14px 16px; border-bottom:1px solid var(--line);
+    position:sticky; top:0; background:var(--bg); z-index:30;
   }
   header h1{
-    font-family:'Space Grotesk',sans-serif; font-size:19px; font-weight:600;
+    font-family:'Space Grotesk',sans-serif; font-size:15px; font-weight:600;
     margin:0; letter-spacing:-0.01em;
   }
-  header span{ color:var(--muted); font-size:13px; }
+  header span{ color:var(--muted); font-size:11.5px; display:block; margin-top:2px; }
+  .disclaimer{
+    background:#2a2314; border-bottom:1px solid #4a3a18; color:#f0c766;
+    font-size:11.5px; padding:8px 16px; display:flex; gap:8px; align-items:center;
+  }
   .layout{
     display:grid; grid-template-columns: 300px 1fr 300px; gap:0;
-    min-height: calc(100vh - 58px);
   }
   @media (max-width: 980px){
     .layout{ grid-template-columns: 1fr; }
   }
-  .panel{
-    padding:20px; border-right:1px solid var(--line);
-  }
+  .panel{ padding:16px; border-right:1px solid var(--line); }
   .panel.right{ border-right:none; border-left:1px solid var(--line); }
-  .section-title{
-    font-size:11px; text-transform:uppercase; letter-spacing:.1em;
-    color:var(--muted); margin:0 0 10px 0; font-weight:600;
+  @media (max-width: 980px){
+    .panel{ border-right:none; border-bottom:1px solid var(--line); }
+    .panel.right{ border-left:none; }
   }
-  .group{ margin-bottom:24px; }
+  .section-title{
+    font-size:10.5px; text-transform:uppercase; letter-spacing:.1em;
+    color:var(--muted); margin:0 0 10px 0; font-weight:600;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .group{ margin-bottom:18px; }
   label{ display:block; font-size:12px; color:var(--muted); margin-bottom:6px; }
-  input[type=number], select{
+  input[type=number]{
     width:100%; background:var(--panel2); border:1px solid var(--line);
-    color:var(--text); padding:8px 10px; font-size:14px; border-radius:2px;
+    color:var(--text); padding:11px 10px; font-size:16px; border-radius:2px;
     font-family:'Inter',sans-serif;
   }
+  input[type=number]:focus{ outline:none; border-color:var(--accent); }
+  input[type=number]:disabled{ color:var(--muted); opacity:.7; }
   .radio-row{ display:flex; gap:8px; margin-bottom:8px; }
   .radio-row button{
     flex:1; background:var(--panel2); border:1px solid var(--line); color:var(--muted);
-    padding:8px 4px; font-size:13px; cursor:pointer; border-radius:2px;
+    padding:10px 4px; font-size:13px; cursor:pointer; border-radius:2px;
   }
   .radio-row button.active{ background:var(--accent-dim); color:var(--accent); border-color:var(--accent); }
   .info-box{
     background:var(--panel2); border:1px solid var(--line); border-radius:2px;
-    padding:12px; font-size:13px; line-height:1.7;
+    padding:12px; font-size:12.5px; line-height:1.7;
   }
   .info-box b{ color:var(--accent); font-family:'Space Grotesk',sans-serif; }
-  .btn-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-  button.tool{
-    background:var(--panel2); border:1px solid var(--line); color:var(--text);
-    padding:10px 8px; font-size:13px; cursor:pointer; border-radius:2px;
-    display:flex; align-items:center; justify-content:center; gap:6px;
-  }
-  button.tool:hover{ border-color:var(--accent); color:var(--accent); }
-  button.tool.active{ background:var(--accent-dim); border-color:var(--accent); color:var(--accent); }
   button.primary{
-    grid-column:1/-1; background:var(--accent); color:#04121c; border:none;
-    padding:12px 8px; font-size:13px; font-weight:600; cursor:pointer; border-radius:2px;
+    width:100%; background:var(--accent); color:#04121c; border:none;
+    padding:13px 8px; font-size:13px; font-weight:600; cursor:pointer; border-radius:2px;
     margin-top:4px;
   }
   button.primary:hover{ filter:brightness(1.08); }
-  button.danger{ color:var(--danger); }
-  button.danger:hover{ border-color:var(--danger); color:var(--danger); }
-  .canvas-wrap{
-    display:flex; align-items:center; justify-content:center; padding:20px;
-    background:
-      radial-gradient(circle, #232838 1px, transparent 1px);
-    background-size: 25px 25px;
+  button.ghost{
+    width:100%; background:transparent; color:var(--accent); border:1px dashed var(--accent);
+    padding:10px 8px; font-size:12.5px; font-weight:600; cursor:pointer; border-radius:2px;
   }
-  canvas{ background:#12141b; border:1px solid var(--line); cursor:crosshair; }
-  table{ width:100%; border-collapse:collapse; font-size:13px; }
-  th, td{ padding:8px 6px; text-align:left; border-bottom:1px solid var(--line); }
-  th{ color:var(--muted); font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:.05em; }
+  button.ghost:hover{ background:var(--accent-dim); }
+  .tier-card{
+    background:var(--panel2); border:1px solid var(--line); border-radius:2px;
+    padding:12px; margin-bottom:10px; position:relative;
+  }
+  .tier-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+  .tier-head b{ font-family:'Space Grotesk',sans-serif; font-size:12.5px; color:var(--accent); }
+  .tier-del{
+    background:none; border:none; color:var(--muted); cursor:pointer; font-size:14px; padding:4px 6px;
+  }
+  .tier-del:hover{ color:var(--danger); }
+  .tier-row{ display:flex; gap:8px; margin-bottom:8px; }
+  .tier-row > div{ flex:1; }
+  .tier-row label{ font-size:11px; margin-bottom:4px; }
+  .tier-row input[type=number]{ padding:9px 8px; font-size:14px; }
+  .canvas-outer{ position:relative; }
+  .canvas-wrap{
+    position:relative; overflow:hidden;
+    background: radial-gradient(circle, #232838 1px, transparent 1px);
+    background-size: 22px 22px;
+    touch-action: none;
+    height:min(78vw, 560px);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  canvas{ display:block; background:#12141b; touch-action:none; width:100%; height:100%; }
+  .zoom-controls{
+    position:absolute; right:10px; bottom:10px; display:flex; flex-direction:column; gap:6px; z-index:10;
+  }
+  .zoom-controls button{
+    width:42px; height:42px; background:var(--panel2); border:1px solid var(--line); color:var(--text);
+    font-size:17px; border-radius:2px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  }
+  .zoom-controls button:active{ background:var(--accent-dim); color:var(--accent); border-color:var(--accent); }
+  .status-chip{
+    position:absolute; left:10px; top:10px; z-index:10; font-size:11px; padding:6px 10px; border-radius:2px;
+    background:var(--panel2); border:1px solid var(--line); color:var(--muted);
+  }
+  .status-chip.ok{ color:#7ee08a; border-color:#2f5b3a; }
+  .status-chip.bad{ color:var(--danger); border-color:#5b2f2f; }
+  table{ width:100%; border-collapse:collapse; font-size:12.5px; }
+  th, td{ padding:8px 4px; text-align:left; border-bottom:1px solid var(--line); }
+  th{ color:var(--muted); font-weight:600; font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; }
   td.num{ font-family:'Space Grotesk',sans-serif; color:var(--accent); font-weight:600; }
-  .seg-list{ font-size:13px; color:var(--muted); max-height:160px; overflow-y:auto; }
-  .seg-list div{ display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid var(--line); }
-  .empty-msg{ color:var(--muted); font-size:13px; text-align:center; padding:30px 0; }
-  .hint{ font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.5; }
+  .empty-msg{ color:var(--muted); font-size:13px; text-align:center; padding:26px 0; }
+  .hint{ font-size:11px; color:var(--muted); margin-top:8px; line-height:1.5; }
+  .summary-row{ display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--line); font-size:12.5px; }
+  .summary-row span:last-child{ color:var(--accent); font-family:'Space Grotesk',sans-serif; font-weight:600; }
 </style>
 </head>
 <body>
 
 <header>
-  <h1><i class="fa-solid fa-ruler-combined"></i>&nbsp; Süpürgelik Gönye Kesim Hesaplayıcı</h1>
-  <span>Oda planı çiz, köşe açılarını hesapla</span>
+  <h1><i class="fa-solid fa-ruler-combined"></i>  Süpürgelik Gönye Kesim Hesaplayıcı</h1>
+  <span>Kat/duvar ekleyerek karmaşık profilleri otomatik oluştur</span>
 </header>
+
+<div class="disclaimer">
+  <i class="fa-solid fa-triangle-exclamation"></i>
+  <span>Çizimdeki görsel oranlar temsilidir — gerçek uzunluk ve açılar yalnızca girdiğiniz cm değerlerine göre hesaplanır.</span>
+</div>
 
 <div class="layout">
 
-  <!-- LEFT PANEL -->
+  <!-- LEFT PANEL: FORM -->
   <div class="panel">
     <div class="group">
-      <p class="section-title">Pervaz Yüksekliği</p>
+      <p class="section-title">Taban Genişliği</p>
+      <label for="baseWidth">Alt Taban Uzunluğu (cm)</label>
+      <input type="number" id="baseWidth" value="143" min="1" step="0.1" inputmode="decimal">
+    </div>
+
+    <div class="group">
+      <p class="section-title">Süpürgelik Yüksekliği</p>
       <div class="radio-row" id="heightPresetRow">
         <button class="tool active" data-h="8">8 cm</button>
         <button class="tool" data-h="6">6 cm</button>
       </div>
       <label for="manualHeight">Manuel Giriş (cm)</label>
-      <input type="number" id="manualHeight" step="0.1" min="0.1" value="8">
+      <input type="number" id="manualHeight" step="0.1" min="0.1" value="8" inputmode="decimal">
     </div>
 
     <div class="group">
       <p class="section-title">Eğim Detayı</p>
-      <div class="info-box" id="bevelInfo">
-        Dikey eğim açısı (α): <b>24.83°</b><br>
-        Referans: 8 cm yükseklik → 3.7 cm taban boşluğu<br>
-        Seçilen yükseklik (8 cm) için taban boşluğu: <b>3.70 cm</b>
-      </div>
+      <div class="info-box" id="bevelInfo"></div>
     </div>
 
     <div class="group">
-      <p class="section-title">Çizim Ölçeği</p>
-      <label for="scaleInput">1 ızgara karesi = kaç cm?</label>
-      <input type="number" id="scaleInput" step="1" min="1" value="10">
+      <p class="section-title">Duvar / Kat Ekle <span id="tierCount" style="color:var(--muted); font-weight:400;"></span></p>
+      <div id="tierList"></div>
+      <button class="ghost" id="btnAddTier"><i class="fa-solid fa-plus"></i>  Duvar / Kat Ekle</button>
+      <p class="hint">Her kat: bir öncekinin üst genişliğinin üstüne oturur (ortadan hizalı). Düz duvar için üst = alt genişlik; eğimli/çatı görünümü için üst genişliği farklı gir.</p>
     </div>
 
-    <div class="group">
-      <p class="section-title">Duvar Segmentleri</p>
-      <div class="seg-list" id="segList"><div class="empty-msg" style="padding:8px 0;">Henüz segment yok</div></div>
-    </div>
+    <button class="primary" id="btnCalc"><i class="fa-solid fa-calculator"></i>  Çiz ve Hesapla</button>
   </div>
 
   <!-- CENTER: CANVAS -->
   <div>
-    <div style="padding:14px 20px 0 20px;">
-      <div class="btn-grid">
-        <button class="tool active" id="btnDraw"><i class="fa-solid fa-pencil"></i> Çiz</button>
-        <button class="tool" id="btnClose"><i class="fa-solid fa-draw-polygon"></i> Kapat</button>
-        <button class="tool" id="btnUndo"><i class="fa-solid fa-rotate-left"></i> Geri</button>
-        <button class="tool danger" id="btnClear"><i class="fa-solid fa-trash"></i> Temizle</button>
+    <div class="canvas-outer">
+      <div class="canvas-wrap" id="canvasWrap">
+        <div class="status-chip" id="statusChip">Ölçüleri girip hesaplayın</div>
+        <canvas id="cnv"></canvas>
+        <div class="zoom-controls">
+          <button id="zoomIn"><i class="fa-solid fa-plus"></i></button>
+          <button id="zoomOut"><i class="fa-solid fa-minus"></i></button>
+          <button id="zoomReset" style="font-size:11px;">⟳</button>
+        </div>
       </div>
-      <button class="primary" id="btnCalc"><i class="fa-solid fa-calculator"></i> Hesapla</button>
-      <p class="hint">Izgara üzerine tıklayarak nokta ekleyin. Planı bitirmek için "Kapat" düğmesine basıp son noktayı ilk noktaya bağlayın, ardından "Hesapla"ya tıklayın.</p>
     </div>
-    <div class="canvas-wrap">
-      <canvas id="cnv" width="620" height="560"></canvas>
+    <div class="panel" style="border:none;">
+      <p class="section-title">Şekil Özeti</p>
+      <div id="shapeSummary">
+        <div class="empty-msg">Parametreleri girip "Çiz ve Hesapla"ya basın.</div>
+      </div>
+      <p class="hint">İki parmakla yakınlaştırıp kaydırabilir, tek parmakla sürükleyerek görünümü konumlandırabilirsiniz. +/- ve sıfırlama butonları sağ altta.</p>
     </div>
   </div>
 
@@ -157,34 +203,52 @@
   <div class="panel right">
     <p class="section-title">Bileşik Gönye Sonuçları</p>
     <div id="resultsArea">
-      <div class="empty-msg">Poligonu kapatıp "Hesapla" ile sonuçları görüntüleyin.</div>
+      <div class="empty-msg">Şekil hesaplandığında köşe açıları burada listelenir.</div>
     </div>
   </div>
 
 </div>
 
 <script>
-// ---------- State ----------
+// ================= State =================
 const canvas = document.getElementById('cnv');
 const ctx = canvas.getContext('2d');
-const GRID = 25; // px per grid cell
-let points = []; // {x,y} in canvas px, snapped to grid
-let closed = false;
-let drawMode = true;
+const wrap = document.getElementById('canvasWrap');
+
 let heightCm = 8;
-let scaleCmPerCell = 10;
+let ALPHA_RAD = Math.atan(3.7/8); // fixed bevel angle assumption
+let ALPHA_DEG = ALPHA_RAD * 180/Math.PI;
 
-// Fixed bevel angle from spec: atan(3.7/8)
-const ALPHA_RAD = Math.atan(3.7/8);
-const ALPHA_DEG = ALPHA_RAD * 180 / Math.PI;
+// tiers: each { topWidth, height }  -- bottom width of tier0 comes from baseWidth input,
+// bottom width of tier[i>0] = topWidth of tier[i-1]
+let tiers = [
+  { topWidth: 63, height: 95 },
+  { topWidth: 63, height: 65 }
+];
 
-// ---------- Helpers ----------
-function snap(v){ return Math.round(v / GRID) * GRID; }
+let shape = null; // {points:[{x,y}] in cm-space, segLabels:[...], tiersUsed}
+let view = { scale: 1, offsetX: 0, offsetY: 0 };
+let baseFit = { scale: 1, cx:0, cy:0 };
 
-function pxToCm(px){ return (px / GRID) * scaleCmPerCell; }
+let pointers = new Map();
+let lastPinchDist = null;
+let lastPanPoint = null;
 
+// ================= Canvas sizing =================
+let dpr = window.devicePixelRatio || 1;
+function resizeCanvas(){
+  dpr = window.devicePixelRatio || 1;
+  const rect = wrap.getBoundingClientRect();
+  canvas.width = Math.round(rect.width * dpr);
+  canvas.height = Math.round(rect.height * dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  computeBaseFit();
+  render();
+}
+window.addEventListener('resize', resizeCanvas);
+
+// ================= Bevel info =================
 function gapForHeight(h){ return Math.tan(ALPHA_RAD) * h; }
-
 function updateBevelInfo(){
   const gap = gapForHeight(heightCm);
   document.getElementById('bevelInfo').innerHTML =
@@ -192,124 +256,6 @@ function updateBevelInfo(){
     `Referans: 8 cm yükseklik → 3.7 cm taban boşluğu<br>` +
     `Seçilen yükseklik (${heightCm} cm) için taban boşluğu: <b>${gap.toFixed(3)} cm</b>`;
 }
-
-// ---------- Drawing ----------
-function drawGrid(){
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  ctx.strokeStyle = '#1e222e';
-  ctx.lineWidth = 1;
-  for(let x=0; x<=canvas.width; x+=GRID){
-    ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,canvas.height); ctx.stroke();
-  }
-  for(let y=0; y<=canvas.height; y+=GRID){
-    ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(canvas.width,y); ctx.stroke();
-  }
-}
-
-function drawPolygon(){
-  drawGrid();
-  if(points.length === 0) return;
-
-  // segments
-  ctx.strokeStyle = '#3fb6ff';
-  ctx.lineWidth = 2.5;
-  ctx.beginPath();
-  ctx.moveTo(points[0].x, points[0].y);
-  for(let i=1;i<points.length;i++){ ctx.lineTo(points[i].x, points[i].y); }
-  if(closed && points.length>2){ ctx.lineTo(points[0].x, points[0].y); }
-  ctx.stroke();
-
-  // segment labels (length + number)
-  const n = points.length;
-  const segCount = closed ? n : n-1;
-  for(let i=0;i<segCount;i++){
-    const a = points[i];
-    const b = points[(i+1)%n];
-    const midx = (a.x+b.x)/2, midy = (a.y+b.y)/2;
-    const distPx = Math.hypot(b.x-a.x, b.y-a.y);
-    const cm = pxToCm(distPx);
-    ctx.fillStyle = '#0f1115';
-    const label = `#${i+1}  ${cm.toFixed(1)}cm`;
-    ctx.font = '600 11px Inter, sans-serif';
-    const w = ctx.measureText(label).width + 8;
-    ctx.fillRect(midx - w/2, midy-9, w, 16);
-    ctx.strokeStyle = '#2a2f3d';
-    ctx.strokeRect(midx - w/2, midy-9, w, 16);
-    ctx.fillStyle = '#3fb6ff';
-    ctx.textAlign = 'center';
-    ctx.fillText(label, midx, midy+3);
-  }
-
-  // vertices
-  points.forEach((p, idx)=>{
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, 5, 0, Math.PI*2);
-    ctx.fillStyle = idx===0 ? '#ffb84f' : '#e6e8ee';
-    ctx.fill();
-    ctx.strokeStyle = '#0f1115';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-  });
-
-  updateSegList();
-}
-
-function updateSegList(){
-  const list = document.getElementById('segList');
-  const n = points.length;
-  const segCount = closed ? n : Math.max(n-1,0);
-  if(segCount === 0){
-    list.innerHTML = '<div class="empty-msg" style="padding:8px 0;">Henüz segment yok</div>';
-    return;
-  }
-  let html = '';
-  for(let i=0;i<segCount;i++){
-    const a = points[i];
-    const b = points[(i+1)%n];
-    const distPx = Math.hypot(b.x-a.x, b.y-a.y);
-    const cm = pxToCm(distPx);
-    html += `<div><span>#${i+1}</span><span>${cm.toFixed(1)} cm</span></div>`;
-  }
-  list.innerHTML = html;
-}
-
-// ---------- Canvas interactions ----------
-canvas.addEventListener('click', (e)=>{
-  if(!drawMode || closed) return;
-  const rect = canvas.getBoundingClientRect();
-  const x = snap(e.clientX - rect.left);
-  const y = snap(e.clientY - rect.top);
-  points.push({x,y});
-  drawPolygon();
-});
-
-document.getElementById('btnDraw').addEventListener('click', function(){
-  drawMode = !drawMode;
-  this.classList.toggle('active', drawMode);
-});
-
-document.getElementById('btnClose').addEventListener('click', ()=>{
-  if(points.length > 2){
-    closed = true;
-    drawPolygon();
-  }
-});
-
-document.getElementById('btnUndo').addEventListener('click', ()=>{
-  if(closed){ closed = false; }
-  else { points.pop(); }
-  drawPolygon();
-});
-
-document.getElementById('btnClear').addEventListener('click', ()=>{
-  points = [];
-  closed = false;
-  document.getElementById('resultsArea').innerHTML =
-    '<div class="empty-msg">Poligonu kapatıp "Hesapla" ile sonuçları görüntüleyin.</div>';
-  drawPolygon();
-});
-
-// ---------- Height controls ----------
 document.querySelectorAll('#heightPresetRow button').forEach(btn=>{
   btn.addEventListener('click', function(){
     document.querySelectorAll('#heightPresetRow button').forEach(b=>b.classList.remove('active'));
@@ -319,7 +265,6 @@ document.querySelectorAll('#heightPresetRow button').forEach(btn=>{
     updateBevelInfo();
   });
 });
-
 document.getElementById('manualHeight').addEventListener('input', function(){
   const v = parseFloat(this.value);
   if(!isNaN(v) && v > 0){
@@ -329,91 +274,388 @@ document.getElementById('manualHeight').addEventListener('input', function(){
   }
 });
 
-document.getElementById('scaleInput').addEventListener('input', function(){
-  const v = parseFloat(this.value);
-  if(!isNaN(v) && v > 0){
-    scaleCmPerCell = v;
-    drawPolygon();
-  }
+// ================= Tier list UI =================
+function renderTierList(){
+  const listEl = document.getElementById('tierList');
+  document.getElementById('tierCount').textContent = `(${tiers.length} kat)`;
+  let html = '';
+  tiers.forEach((t, idx)=>{
+    const bottomW = idx === 0 ? null : tiers[idx-1].topWidth;
+    html += `
+    <div class="tier-card">
+      <div class="tier-head">
+        <b>Kat #${idx+1}</b>
+        ${tiers.length > 1 ? `<button class="tier-del" data-idx="${idx}"><i class="fa-solid fa-trash"></i></button>` : ''}
+      </div>
+      <div class="tier-row">
+        <div>
+          <label>Alt Genişlik (cm)</label>
+          <input type="number" value="${idx===0 ? '' : bottomW.toFixed(1)}" placeholder="${idx===0 ? '(taban ölçüsünden)' : ''}" disabled>
+        </div>
+        <div>
+          <label>Üst Genişlik (cm)</label>
+          <input type="number" class="tierTop" data-idx="${idx}" value="${t.topWidth}" min="0" step="0.1" inputmode="decimal">
+        </div>
+        <div>
+          <label>Yükseklik (cm)</label>
+          <input type="number" class="tierHeight" data-idx="${idx}" value="${t.height}" min="0.1" step="0.1" inputmode="decimal">
+        </div>
+      </div>
+    </div>`;
+  });
+  listEl.innerHTML = html;
+
+  listEl.querySelectorAll('.tierTop').forEach(inp=>{
+    inp.addEventListener('input', function(){
+      const i = parseInt(this.dataset.idx);
+      const v = parseFloat(this.value);
+      tiers[i].topWidth = isNaN(v) ? 0 : v;
+    });
+  });
+  listEl.querySelectorAll('.tierHeight').forEach(inp=>{
+    inp.addEventListener('input', function(){
+      const i = parseInt(this.dataset.idx);
+      const v = parseFloat(this.value);
+      tiers[i].height = isNaN(v) ? 0.1 : v;
+    });
+  });
+  listEl.querySelectorAll('.tier-del').forEach(btn=>{
+    btn.addEventListener('click', function(){
+      const i = parseInt(this.dataset.idx);
+      tiers.splice(i,1);
+      renderTierList();
+    });
+  });
+}
+
+document.getElementById('btnAddTier').addEventListener('click', ()=>{
+  const last = tiers[tiers.length-1];
+  const prevTop = last ? last.topWidth : parseFloat(document.getElementById('baseWidth').value) || 100;
+  tiers.push({ topWidth: prevTop, height: 50 });
+  renderTierList();
 });
 
-// ---------- Angle & compound miter calculation ----------
-function computeResults(){
-  const n = points.length;
-  if(!closed || n < 3){
-    document.getElementById('resultsArea').innerHTML =
-      '<div class="empty-msg">Geçerli bir kapalı poligon çizin (en az 3 nokta) ve "Kapat" düğmesine basın.</div>';
-    return;
+// ================= Geometry: build stacked shape from tiers =================
+function buildShape(){
+  const B = parseFloat(document.getElementById('baseWidth').value);
+  if(isNaN(B) || B<=0) return { error: 'Taban genişliği geçersiz.' };
+  if(tiers.length === 0) return { error: 'En az bir kat/duvar ekleyin.' };
+  for(const t of tiers){
+    if(isNaN(t.height) || t.height <= 0) return { error: 'Tüm katların yüksekliği pozitif olmalı.' };
+    if(isNaN(t.topWidth) || t.topWidth < 0) return { error: 'Üst genişlik negatif olamaz.' };
   }
 
-  // Determine polygon orientation via shoelace formula
+  let rightPts = [{ x: B/2, y: 0 }];
+  let leftPts  = [{ x: -B/2, y: 0 }];
+  let y = 0;
+  let bottomW = B;
+  const tierInfo = [];
+  tiers.forEach(t=>{
+    y += t.height;
+    rightPts.push({ x: t.topWidth/2, y });
+    leftPts.push({ x: -t.topWidth/2, y });
+    tierInfo.push({ bottomW, topW: t.topWidth, height: t.height });
+    bottomW = t.topWidth;
+  });
+
+  const lastTop = tiers[tiers.length-1].topWidth;
+  let points;
+  const segLabels = [];
+
+  points = [ leftPts[0], ...rightPts ]; // bottom-left, bottom-right ... top-right
+  segLabels.push('Alt Taban');
+  tierInfo.forEach((ti,idx)=> segLabels.push(`Sağ Kenar (Kat ${idx+1})`));
+
+  if(lastTop > 0.001){
+    points.push(leftPts[leftPts.length-1]); // top-left (creates top segment)
+    segLabels.push('Üst Kenar');
+    // remaining left points going down, excluding the very bottom-left (already start)
+    for(let i=leftPts.length-2; i>=1; i--){
+      points.push(leftPts[i]);
+    }
+    for(let idx = tierInfo.length-1; idx>=1; idx--) segLabels.push(`Sol Kenar (Kat ${idx+1})`);
+  } else {
+    // degenerate apex: top-right and top-left are same point -> merge (skip duplicate),
+    // last point already at apex (rightPts[last]); go straight into descending left side
+    for(let i=leftPts.length-2; i>=1; i--){
+      points.push(leftPts[i]);
+    }
+    for(let idx = tierInfo.length-1; idx>=1; idx--) segLabels.push(`Sol Kenar (Kat ${idx+1})`);
+  }
+  // final closing edge (last left point back to leftPts[0]) is implicit, label it:
+  segLabels.push('Sol Kenar (Kat 1)');
+
+  return { points, segLabels, tierInfo, totalHeight: y, baseWidth: B, topWidth: lastTop };
+}
+
+// ================= Base fit (cm-space -> canvas px, y flipped) =================
+function computeBaseFit(){
+  if(!shape || !shape.points){ baseFit = {scale:1, cx:0, cy:0}; return; }
+  const rect = wrap.getBoundingClientRect();
+  const pad = 60;
+  const xs = shape.points.map(p=>p.x), ys = shape.points.map(p=>p.y);
+  const minX = Math.min(...xs), maxX = Math.max(...xs);
+  const minY = Math.min(...ys), maxY = Math.max(...ys);
+  const w = Math.max(maxX-minX, 1), h = Math.max(maxY-minY, 1);
+  const availW = rect.width - pad*2, availH = rect.height - pad*2;
+  const scale = Math.min(availW/w, availH/h);
+  baseFit.scale = scale;
+  baseFit.cx = (minX+maxX)/2;
+  baseFit.cy = (minY+maxY)/2;
+  baseFit.canvasCx = rect.width/2;
+  baseFit.canvasCy = rect.height/2;
+}
+
+function toScreen(pt){
+  const rect = wrap.getBoundingClientRect();
+  const s = baseFit.scale * view.scale;
+  const sx = (pt.x - baseFit.cx) * s + rect.width/2 + view.offsetX;
+  const sy = -(pt.y - baseFit.cy) * s + rect.height/2 + view.offsetY;
+  return { x: sx, y: sy };
+}
+
+// ================= Rendering =================
+function drawGridBg(){
+  const rect = wrap.getBoundingClientRect();
+  ctx.clearRect(0,0,rect.width, rect.height);
+}
+
+function render(){
+  drawGridBg();
+  if(!shape || !shape.points) return;
+  const pts = shape.points.map(toScreen);
+  const n = pts.length;
+
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x, pts[0].y);
+  for(let i=1;i<n;i++) ctx.lineTo(pts[i].x, pts[i].y);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(63,182,255,0.06)';
+  ctx.fill();
+
+  ctx.strokeStyle = '#3fb6ff';
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  for(let i=0;i<n;i++){
+    const a = shape.points[i], b = shape.points[(i+1)%n];
+    const sa = pts[i], sb = pts[(i+1)%n];
+    const midx = (sa.x+sb.x)/2, midy=(sa.y+sb.y)/2;
+    const lenCm = Math.hypot(b.x-a.x, b.y-a.y);
+    const lbl = shape.segLabels[i] || '';
+    const label = `#${i+1} ${lbl}: ${lenCm.toFixed(1)}cm`;
+    ctx.font = '600 10.5px Inter, sans-serif';
+    const w = ctx.measureText(label).width + 10;
+    ctx.fillStyle = '#0f1115';
+    ctx.fillRect(midx-w/2, midy-10, w, 18);
+    ctx.strokeStyle = '#2a2f3d';
+    ctx.lineWidth=1;
+    ctx.strokeRect(midx-w/2, midy-10, w, 18);
+    ctx.fillStyle = '#3fb6ff';
+    ctx.textAlign='center';
+    ctx.fillText(label, midx, midy+4);
+  }
+
+  const angles = computeCornerAngles();
+  for(let i=0;i<n;i++){
+    const p = pts[i];
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,5,0,Math.PI*2);
+    ctx.fillStyle = '#ffb84f';
+    ctx.fill();
+    ctx.strokeStyle = '#0f1115';
+    ctx.lineWidth=2;
+    ctx.stroke();
+
+    const ang = angles[i];
+    const cornerLabel = `#${i+1}  θ=${ang.theta.toFixed(1)}°`;
+    ctx.font = '600 10px Inter, sans-serif';
+    const dirX = p.x - (baseFit.canvasCx||0);
+    const dirY = p.y - (baseFit.canvasCy||0);
+    const dlen = Math.hypot(dirX,dirY) || 1;
+    const lx = p.x + (dirX/dlen)*26;
+    const ly = p.y + (dirY/dlen)*26;
+    const w2 = ctx.measureText(cornerLabel).width + 8;
+    ctx.fillStyle = '#181c26';
+    ctx.fillRect(lx-w2/2, ly-9, w2, 16);
+    ctx.strokeStyle='#3a3f4d';
+    ctx.strokeRect(lx-w2/2, ly-9, w2, 16);
+    ctx.fillStyle = '#ffb84f';
+    ctx.textAlign='center';
+    ctx.fillText(cornerLabel, lx, ly+4);
+  }
+}
+
+// ================= Angle / Compound miter calc =================
+function computeCornerAngles(){
+  const pts = shape.points;
+  const n = pts.length;
   let area2 = 0;
   for(let i=0;i<n;i++){
-    const a = points[i], b = points[(i+1)%n];
+    const a = pts[i], b = pts[(i+1)%n];
     area2 += (a.x*b.y - b.x*a.y);
   }
-  const clockwise = area2 < 0; // canvas y-down; negative sum => clockwise in screen coords
+  const ccw = area2 > 0;
 
   const rows = [];
   for(let i=0;i<n;i++){
-    const prev = points[(i-1+n)%n];
-    const curr = points[i];
-    const next = points[(i+1)%n];
-
-    const v1x = prev.x - curr.x, v1y = prev.y - curr.y;
-    const v2x = next.x - curr.x, v2y = next.y - curr.y;
-
-    const dot = v1x*v2x + v1y*v2y;
+    const prev = pts[(i-1+n)%n];
+    const curr = pts[i];
+    const next = pts[(i+1)%n];
+    const v1x = prev.x-curr.x, v1y = prev.y-curr.y;
+    const v2x = next.x-curr.x, v2y = next.y-curr.y;
+    const dot = v1x*v2x+v1y*v2y;
     const mag1 = Math.hypot(v1x,v1y), mag2 = Math.hypot(v2x,v2y);
-    if(mag1 === 0 || mag2 === 0) continue;
-
-    let angleRad = Math.acos(Math.max(-1, Math.min(1, dot/(mag1*mag2))));
-    let thetaDeg = angleRad * 180/Math.PI; // interior angle magnitude, 0-180
-
-    // cross product to determine turn direction (reflex vs convex) consistent with orientation
+    let angleRad = Math.acos(Math.max(-1,Math.min(1, dot/(mag1*mag2))));
+    let thetaDeg = angleRad*180/Math.PI;
     const cross = v1x*v2y - v1y*v2x;
-    const isReflexTurn = clockwise ? (cross < 0) : (cross > 0);
+    const isReflex = ccw ? (cross < 0) : (cross > 0);
     let interiorDeg = thetaDeg;
-    if(isReflexTurn){ interiorDeg = 360 - thetaDeg; }
+    if(isReflex) interiorDeg = 360 - thetaDeg;
 
-    // Compound miter angle: tan(beta) = cos(alpha) * tan(theta/2)
-    const thetaRad = interiorDeg * Math.PI/180;
-    const betaRad = Math.atan(Math.cos(ALPHA_RAD) * Math.tan(thetaRad/2));
-    const betaDeg = betaRad * 180/Math.PI;
+    const thetaRad = interiorDeg*Math.PI/180;
+    const betaRad = Math.atan(Math.cos(ALPHA_RAD)*Math.tan(thetaRad/2));
+    const betaDeg = Math.abs(betaRad*180/Math.PI);
 
     rows.push({
-      corner: i+1,
+      corner:i+1,
       theta: interiorDeg,
-      beta: Math.abs(betaDeg),
+      miter: betaDeg,
+      bevel: ALPHA_DEG,
       type: interiorDeg < 180 ? 'İç Köşe' : 'Dış Köşe'
     });
   }
+  return rows;
+}
 
+function renderResults(){
+  const rows = computeCornerAngles();
   let html = `<table>
-    <thead><tr><th>Köşe</th><th>Duvar Açısı (θ)</th><th>Tip</th><th>Gönye Açısı (β)</th></tr></thead>
-    <tbody>`;
+    <thead><tr><th>Köşe</th><th>Duvar Açısı (θ)</th><th>Tip</th><th>Yatay Gönye (β)</th><th>Dikey Eğim (α)</th></tr></thead><tbody>`;
   rows.forEach(r=>{
     html += `<tr>
       <td class="num">#${r.corner}</td>
       <td>${r.theta.toFixed(2)}°</td>
       <td>${r.type}</td>
-      <td class="num">${r.beta.toFixed(2)}°</td>
+      <td class="num">${r.miter.toFixed(2)}°</td>
+      <td class="num">${r.bevel.toFixed(2)}°</td>
     </tr>`;
   });
   html += `</tbody></table>
     <p class="hint" style="margin-top:14px;">
-      β açısı, testerenin yatay dönüş (miter) açısıdır. α = ${ALPHA_DEG.toFixed(2)}° dikey eğim (bevel) açısı,
-      seçilen pervaz yüksekliğinden bağımsız olarak sabit kabul edilmiştir.
-      Taban boşluğu (${heightCm} cm yükseklik için): ${gapForHeight(heightCm).toFixed(3)} cm.
+      β (yatay gönye), testerenin döner tabla açısıdır: tan(β) = cos(α) × tan(θ/2).
+      α (dikey eğim/bevel), süpürgelik profilinin 3.7cm/8cm dikey kaçıklığından sabit kabul edilmiştir
+      ve seçilen yükseklikten bağımsızdır.
     </p>`;
   document.getElementById('resultsArea').innerHTML = html;
 }
 
-document.getElementById('btnCalc').addEventListener('click', computeResults);
+function renderSummary(){
+  const g = gapForHeight(heightCm);
+  let rowsHtml = `
+    <div class="summary-row"><span>Alt Taban</span><span>${shape.baseWidth.toFixed(1)} cm</span></div>`;
+  shape.tierInfo.forEach((t, idx)=>{
+    rowsHtml += `<div class="summary-row"><span>Kat ${idx+1}: ${t.bottomW.toFixed(1)} → ${t.topW.toFixed(1)} cm</span><span>Yük. ${t.height.toFixed(1)} cm</span></div>`;
+  });
+  rowsHtml += `
+    <div class="summary-row"><span>Toplam Yükseklik</span><span>${shape.totalHeight.toFixed(1)} cm</span></div>
+    <div class="summary-row"><span>Üst Kenar (Tepe)</span><span>${shape.topWidth.toFixed(1)} cm</span></div>
+    <div class="summary-row"><span>Süpürgelik Yüksekliği</span><span>${heightCm} cm</span></div>
+    <div class="summary-row"><span>Taban Boşluğu (bevel gap)</span><span>${g.toFixed(3)} cm</span></div>
+  `;
+  document.getElementById('shapeSummary').innerHTML = rowsHtml;
+}
 
-// ---------- Init ----------
+// ================= Zoom / Pan (touch + mouse) =================
+function dist(p1,p2){ return Math.hypot(p1.x-p2.x, p1.y-p2.y); }
+
+wrap.addEventListener('pointerdown', (e)=>{
+  wrap.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  if(pointers.size === 1){
+    lastPanPoint = {x:e.clientX, y:e.clientY};
+  } else if(pointers.size === 2){
+    const arr = Array.from(pointers.values());
+    lastPinchDist = dist(arr[0], arr[1]);
+  }
+});
+wrap.addEventListener('pointermove', (e)=>{
+  if(!pointers.has(e.pointerId)) return;
+  pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  if(pointers.size === 1 && lastPanPoint){
+    const dx = e.clientX - lastPanPoint.x;
+    const dy = e.clientY - lastPanPoint.y;
+    view.offsetX += dx;
+    view.offsetY += dy;
+    lastPanPoint = {x:e.clientX, y:e.clientY};
+    render();
+  } else if(pointers.size === 2){
+    const arr = Array.from(pointers.values());
+    const d = dist(arr[0], arr[1]);
+    if(lastPinchDist){
+      const factor = d / lastPinchDist;
+      view.scale = Math.min(6, Math.max(0.3, view.scale * factor));
+    }
+    lastPinchDist = d;
+    render();
+  }
+});
+function clearPointer(e){
+  pointers.delete(e.pointerId);
+  if(pointers.size < 2) lastPinchDist = null;
+  if(pointers.size < 1) lastPanPoint = null;
+}
+wrap.addEventListener('pointerup', clearPointer);
+wrap.addEventListener('pointercancel', clearPointer);
+wrap.addEventListener('pointerleave', clearPointer);
+
+wrap.addEventListener('wheel', (e)=>{
+  e.preventDefault();
+  const factor = e.deltaY < 0 ? 1.08 : 0.92;
+  view.scale = Math.min(6, Math.max(0.3, view.scale * factor));
+  render();
+}, {passive:false});
+
+document.getElementById('zoomIn').addEventListener('click', ()=>{
+  view.scale = Math.min(6, view.scale * 1.2);
+  render();
+});
+document.getElementById('zoomOut').addEventListener('click', ()=>{
+  view.scale = Math.max(0.3, view.scale / 1.2);
+  render();
+});
+document.getElementById('zoomReset').addEventListener('click', ()=>{
+  view = { scale:1, offsetX:0, offsetY:0 };
+  render();
+});
+
+// ================= Main action =================
+document.getElementById('btnCalc').addEventListener('click', ()=>{
+  const result = buildShape();
+  const chip = document.getElementById('statusChip');
+  if(result.error){
+    chip.textContent = result.error;
+    chip.className = 'status-chip bad';
+    document.getElementById('shapeSummary').innerHTML = `<div class="empty-msg">${result.error}</div>`;
+    document.getElementById('resultsArea').innerHTML = '<div class="empty-msg">Şekil hesaplandığında köşe açıları burada listelenir.</div>';
+    shape = null;
+    render();
+    return;
+  }
+  shape = result;
+  chip.textContent = `Kapalı şekil · ${shape.points.length} köşe · ${tiers.length} kat`;
+  chip.className = 'status-chip ok';
+  view = { scale:1, offsetX:0, offsetY:0 };
+  computeBaseFit();
+  render();
+  renderResults();
+  renderSummary();
+});
+
+// ================= Init =================
 updateBevelInfo();
-drawGrid();
+renderTierList();
+resizeCanvas();
 </script>
 
 </body>
