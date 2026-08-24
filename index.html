@@ -1,232 +1,419 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eğimli Süpürgelik & Pervaz Kesim Hesaplayıcı</title>
-    <style>
-        :root {
-            --primary: #2563eb;
-            --primary-hover: #1d4ed8;
-            --bg: #f1f5f9;
-            --card-bg: #ffffff;
-            --text: #1e293b;
-            --border: #e2e8f0;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-        }
-        .container {
-            max-width: 800px;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-        .card {
-            background-color: var(--card-bg);
-            border-radius: 12px;
-            padding: 25px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            border: 1px solid var(--border);
-        }
-        h1 { margin-top: 0; font-size: 1.5rem; color: var(--primary); border-bottom: 2px solid var(--border); padding-bottom: 10px;}
-        h2 { font-size: 1.2rem; margin-top: 0; }
-        .input-group {
-            display: flex;
-            flex-direction: column;
-            margin-bottom: 15px;
-        }
-        .input-row {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-        .input-row > .input-group { flex: 1; min-width: 150px; }
-        label { margin-bottom: 5px; font-weight: 600; font-size: 0.9rem; }
-        input[type="number"] {
-            padding: 10px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            font-size: 1rem;
-            width: 100%;
-            box-sizing: border-box;
-        }
-        input[type="number"]:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
-        }
-        .result-box {
-            background-color: #eff6ff;
-            border: 1px solid #bfdbfe;
-            padding: 15px;
-            border-radius: 8px;
-            margin-top: 15px;
-        }
-        .result-title { font-weight: bold; color: #1e3a8a; margin-bottom: 5px;}
-        .result-value { font-size: 1.5rem; color: #1d4ed8; font-weight: bold; }
-        
-        .grid-results {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-        .helper-text { font-size: 0.85rem; color: #64748b; margin-top: 5px; }
-        hr { border: 0; height: 1px; background: var(--border); margin: 20px 0; }
-        
-        /* Açı Bulucu Sekmesi */
-        .angle-finder { background-color: #f8fafc; border: 1px dashed #94a3b8; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Süpürgelik Gönye Kesim Hesaplayıcı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f1115; --panel:#161922; --panel2:#1c202c; --line:#2a2f3d;
+    --text:#e6e8ee; --muted:#8b90a0; --accent:#3fb6ff; --accent-dim:#1c3a52;
+    --danger:#ff6b6b;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:'Inter',ui-sans-serif,system-ui,sans-serif;
+    min-height:100vh;
+  }
+  header{
+    padding:18px 24px; border-bottom:1px solid var(--line);
+    display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;
+  }
+  header h1{
+    font-family:'Space Grotesk',sans-serif; font-size:19px; font-weight:600;
+    margin:0; letter-spacing:-0.01em;
+  }
+  header span{ color:var(--muted); font-size:13px; }
+  .layout{
+    display:grid; grid-template-columns: 300px 1fr 300px; gap:0;
+    min-height: calc(100vh - 58px);
+  }
+  @media (max-width: 980px){
+    .layout{ grid-template-columns: 1fr; }
+  }
+  .panel{
+    padding:20px; border-right:1px solid var(--line);
+  }
+  .panel.right{ border-right:none; border-left:1px solid var(--line); }
+  .section-title{
+    font-size:11px; text-transform:uppercase; letter-spacing:.1em;
+    color:var(--muted); margin:0 0 10px 0; font-weight:600;
+  }
+  .group{ margin-bottom:24px; }
+  label{ display:block; font-size:12px; color:var(--muted); margin-bottom:6px; }
+  input[type=number], select{
+    width:100%; background:var(--panel2); border:1px solid var(--line);
+    color:var(--text); padding:8px 10px; font-size:14px; border-radius:2px;
+    font-family:'Inter',sans-serif;
+  }
+  .radio-row{ display:flex; gap:8px; margin-bottom:8px; }
+  .radio-row button{
+    flex:1; background:var(--panel2); border:1px solid var(--line); color:var(--muted);
+    padding:8px 4px; font-size:13px; cursor:pointer; border-radius:2px;
+  }
+  .radio-row button.active{ background:var(--accent-dim); color:var(--accent); border-color:var(--accent); }
+  .info-box{
+    background:var(--panel2); border:1px solid var(--line); border-radius:2px;
+    padding:12px; font-size:13px; line-height:1.7;
+  }
+  .info-box b{ color:var(--accent); font-family:'Space Grotesk',sans-serif; }
+  .btn-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  button.tool{
+    background:var(--panel2); border:1px solid var(--line); color:var(--text);
+    padding:10px 8px; font-size:13px; cursor:pointer; border-radius:2px;
+    display:flex; align-items:center; justify-content:center; gap:6px;
+  }
+  button.tool:hover{ border-color:var(--accent); color:var(--accent); }
+  button.tool.active{ background:var(--accent-dim); border-color:var(--accent); color:var(--accent); }
+  button.primary{
+    grid-column:1/-1; background:var(--accent); color:#04121c; border:none;
+    padding:12px 8px; font-size:13px; font-weight:600; cursor:pointer; border-radius:2px;
+    margin-top:4px;
+  }
+  button.primary:hover{ filter:brightness(1.08); }
+  button.danger{ color:var(--danger); }
+  button.danger:hover{ border-color:var(--danger); color:var(--danger); }
+  .canvas-wrap{
+    display:flex; align-items:center; justify-content:center; padding:20px;
+    background:
+      radial-gradient(circle, #232838 1px, transparent 1px);
+    background-size: 25px 25px;
+  }
+  canvas{ background:#12141b; border:1px solid var(--line); cursor:crosshair; }
+  table{ width:100%; border-collapse:collapse; font-size:13px; }
+  th, td{ padding:8px 6px; text-align:left; border-bottom:1px solid var(--line); }
+  th{ color:var(--muted); font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:.05em; }
+  td.num{ font-family:'Space Grotesk',sans-serif; color:var(--accent); font-weight:600; }
+  .seg-list{ font-size:13px; color:var(--muted); max-height:160px; overflow-y:auto; }
+  .seg-list div{ display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid var(--line); }
+  .empty-msg{ color:var(--muted); font-size:13px; text-align:center; padding:30px 0; }
+  .hint{ font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.5; }
+</style>
 </head>
 <body>
 
-<div class="container">
-    
-    <!-- Profil Ölçüleri -->
-    <div class="card">
-        <h1>1. Süpürgelik / Pervaz Profil Ölçüleri</h1>
-        <p class="helper-text">Kullanacağınız malzemenin ölçülerini ve duvara ne kadar açılı durduğunu belirleyin. (Örn: 8cm pervaz, alt boşluk 3.7cm)</p>
-        
-        <div class="input-row">
-            <div class="input-group">
-                <label for="boardWidth">Malzeme Genişliği (cm)</label>
-                <input type="number" id="boardWidth" value="8" step="0.1">
-            </div>
-            <div class="input-group">
-                <label for="bottomGap">Duvar ile Alt Boşluk (cm)</label>
-                <input type="number" id="bottomGap" value="3.7" step="0.1">
-            </div>
-        </div>
-        
-        <div class="result-box">
-            <div class="result-title">Malzeme Yatma Açısı (Spring Angle):</div>
-            <div class="result-value" id="springAngleDisplay">0.00°</div>
-            <div class="helper-text">Bu açı, süpürgeliğin duvara göre yaptığı eğimdir. Arka planda kesim formüllerinde kullanılacaktır.</div>
-        </div>
+<header>
+  <h1><i class="fa-solid fa-ruler-combined"></i>&nbsp; Süpürgelik Gönye Kesim Hesaplayıcı</h1>
+  <span>Oda planı çiz, köşe açılarını hesapla</span>
+</header>
+
+<div class="layout">
+
+  <!-- LEFT PANEL -->
+  <div class="panel">
+    <div class="group">
+      <p class="section-title">Pervaz Yüksekliği</p>
+      <div class="radio-row" id="heightPresetRow">
+        <button class="tool active" data-h="8">8 cm</button>
+        <button class="tool" data-h="6">6 cm</button>
+      </div>
+      <label for="manualHeight">Manuel Giriş (cm)</label>
+      <input type="number" id="manualHeight" step="0.1" min="0.1" value="8">
     </div>
 
-    <!-- Kesim Hesaplayıcı -->
-    <div class="card">
-        <h1>2. Kesişim Noktası Kesim Açıları</h1>
-        <p class="helper-text">Birleşim yerindeki <b>İç Duvar Açısını</b> girin. (Standart dik köşeler için 90°, cumba/dışa açılan köşeler için genellikle 135° vb. olur.)</p>
-        
-        <div class="input-group">
-            <label for="wallAngle">Duvar İç Köşe Açısı (° Derece)</label>
-            <input type="number" id="wallAngle" value="135" step="0.1">
-        </div>
-
-        <div class="grid-results">
-            <div class="result-box" style="background-color: #f0fdf4; border-color: #bbf7d0;">
-                <div class="result-title">GÖNYE TEZGAH AÇISI (Miter)</div>
-                <div class="result-value" id="miterAngleDisplay" style="color: #166534;">0.00°</div>
-                <div class="helper-text">Makinenin tabanını sağa/sola çevireceğiniz açı.</div>
-            </div>
-            
-            <div class="result-box" style="background-color: #f0fdf4; border-color: #bbf7d0;">
-                <div class="result-title">BIÇAK EĞİM AÇISI (Bevel)</div>
-                <div class="result-value" id="bevelAngleDisplay" style="color: #166534;">0.00°</div>
-                <div class="helper-text">Makinenin bıçağını yana doğru yatıracağınız açı. (Malzemeyi tezgaha sırt üstü yatırarak kesmek için)</div>
-            </div>
-        </div>
+    <div class="group">
+      <p class="section-title">Eğim Detayı</p>
+      <div class="info-box" id="bevelInfo">
+        Dikey eğim açısı (α): <b>24.83°</b><br>
+        Referans: 8 cm yükseklik → 3.7 cm taban boşluğu<br>
+        Seçilen yükseklik (8 cm) için taban boşluğu: <b>3.70 cm</b>
+      </div>
     </div>
 
-    <!-- Pratik Açı Bulucu -->
-    <div class="card angle-finder">
-        <h2>Pratik Duvar Açısı Bulucu (Opsiyonel)</h2>
-        <p class="helper-text">Duvarın tam açısını bilmiyorsanız, köşeden sağa ve sola tam <b>50 cm</b> ölçüp duvara işaret koyun. Sonra bu iki işaretin arasındaki düz mesafeyi ölçüp aşağıya yazın.</p>
-        
-        <div class="input-row">
-            <div class="input-group">
-                <label for="measureDistance">İki İşaret Arası Mesafe (cm)</label>
-                <input type="number" id="measureDistance" placeholder="Örn: 92.3" step="0.1">
-            </div>
-        </div>
-        
-        <div class="result-box" style="background-color: #fff7ed; border-color: #fed7aa;">
-            <div class="result-title">Hesaplanan Duvar İç Açısı:</div>
-            <div class="result-value" id="calculatedWallAngle" style="color: #c2410c;">---°</div>
-            <div class="helper-text">Bu değeri kopyalayıp yukarıdaki "Duvar İç Köşe Açısı" bölümüne yazabilirsiniz.</div>
-        </div>
+    <div class="group">
+      <p class="section-title">Çizim Ölçeği</p>
+      <label for="scaleInput">1 ızgara karesi = kaç cm?</label>
+      <input type="number" id="scaleInput" step="1" min="1" value="10">
     </div>
+
+    <div class="group">
+      <p class="section-title">Duvar Segmentleri</p>
+      <div class="seg-list" id="segList"><div class="empty-msg" style="padding:8px 0;">Henüz segment yok</div></div>
+    </div>
+  </div>
+
+  <!-- CENTER: CANVAS -->
+  <div>
+    <div style="padding:14px 20px 0 20px;">
+      <div class="btn-grid">
+        <button class="tool active" id="btnDraw"><i class="fa-solid fa-pencil"></i> Çiz</button>
+        <button class="tool" id="btnClose"><i class="fa-solid fa-draw-polygon"></i> Kapat</button>
+        <button class="tool" id="btnUndo"><i class="fa-solid fa-rotate-left"></i> Geri</button>
+        <button class="tool danger" id="btnClear"><i class="fa-solid fa-trash"></i> Temizle</button>
+      </div>
+      <button class="primary" id="btnCalc"><i class="fa-solid fa-calculator"></i> Hesapla</button>
+      <p class="hint">Izgara üzerine tıklayarak nokta ekleyin. Planı bitirmek için "Kapat" düğmesine basıp son noktayı ilk noktaya bağlayın, ardından "Hesapla"ya tıklayın.</p>
+    </div>
+    <div class="canvas-wrap">
+      <canvas id="cnv" width="620" height="560"></canvas>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL: RESULTS -->
+  <div class="panel right">
+    <p class="section-title">Bileşik Gönye Sonuçları</p>
+    <div id="resultsArea">
+      <div class="empty-msg">Poligonu kapatıp "Hesapla" ile sonuçları görüntüleyin.</div>
+    </div>
+  </div>
 
 </div>
 
 <script>
-    // Derece ve Radyan dönüşüm yardımcıları
-    const toRadians = (degrees) => degrees * (Math.PI / 180);
-    const toDegrees = (radians) => radians * (180 / Math.PI);
+// ---------- State ----------
+const canvas = document.getElementById('cnv');
+const ctx = canvas.getContext('2d');
+const GRID = 25; // px per grid cell
+let points = []; // {x,y} in canvas px, snapped to grid
+let closed = false;
+let drawMode = true;
+let heightCm = 8;
+let scaleCmPerCell = 10;
 
-    function calculateAll() {
-        // 1. Girdileri Al
-        const width = parseFloat(document.getElementById('boardWidth').value) || 0;
-        const gap = parseFloat(document.getElementById('bottomGap').value) || 0;
-        const wallAngleDeg = parseFloat(document.getElementById('wallAngle').value) || 0;
+// Fixed bevel angle from spec: atan(3.7/8)
+const ALPHA_RAD = Math.atan(3.7/8);
+const ALPHA_DEG = ALPHA_RAD * 180 / Math.PI;
 
-        // 2. Yatma Açısını (Spring Angle) Hesapla
-        // sin(Açı) = Karşı(Boşluk) / Hipotenüs(Malzeme Genişliği)
-        let springAngleRad = 0;
-        let springAngleDeg = 0;
-        
-        if (width > 0 && gap >= 0 && gap <= width) {
-            springAngleRad = Math.asin(gap / width);
-            springAngleDeg = toDegrees(springAngleRad);
-        }
-        document.getElementById('springAngleDisplay').innerText = springAngleDeg.toFixed(2) + "°";
+// ---------- Helpers ----------
+function snap(v){ return Math.round(v / GRID) * GRID; }
 
-        // 3. Tezgah ve Bıçak Açılarını Hesapla (Compound Miter Formulas)
-        // Formül:
-        // Miter = arctan( sin(SpringAngle) / tan(WallAngle / 2) )
-        // Bevel = arcsin( cos(SpringAngle) * cos(WallAngle / 2) )
-        
-        if (wallAngleDeg > 0 && wallAngleDeg < 360) {
-            const halfWallRad = toRadians(wallAngleDeg / 2);
-            
-            // Tezgah Açısı (Miter)
-            const miterRad = Math.atan(Math.sin(springAngleRad) / Math.tan(halfWallRad));
-            const miterDeg = toDegrees(miterRad);
-            
-            // Bıçak Açısı (Bevel)
-            const bevelRad = Math.asin(Math.cos(springAngleRad) * Math.cos(halfWallRad));
-            const bevelDeg = toDegrees(bevelRad);
+function pxToCm(px){ return (px / GRID) * scaleCmPerCell; }
 
-            document.getElementById('miterAngleDisplay').innerText = Math.abs(miterDeg).toFixed(2) + "°";
-            document.getElementById('bevelAngleDisplay').innerText = Math.abs(bevelDeg).toFixed(2) + "°";
-        } else {
-            document.getElementById('miterAngleDisplay').innerText = "Hata";
-            document.getElementById('bevelAngleDisplay').innerText = "Hata";
-        }
-    }
+function gapForHeight(h){ return Math.tan(ALPHA_RAD) * h; }
 
-    function calculateWallAngle() {
-        const d = parseFloat(document.getElementById('measureDistance').value);
-        if (d > 0 && d <= 100) {
-            // Kosinüs teoremi: c^2 = a^2 + b^2 - 2ab*cos(C)
-            // C = arccos((a^2 + b^2 - c^2) / 2ab)
-            // a = 50, b = 50
-            const cosC = (5000 - (d * d)) / 5000;
-            const angleRad = Math.acos(cosC);
-            const angleDeg = toDegrees(angleRad);
-            document.getElementById('calculatedWallAngle').innerText = angleDeg.toFixed(2) + "°";
-        } else {
-            document.getElementById('calculatedWallAngle').innerText = "---°";
-        }
-    }
+function updateBevelInfo(){
+  const gap = gapForHeight(heightCm);
+  document.getElementById('bevelInfo').innerHTML =
+    `Dikey eğim açısı (α): <b>${ALPHA_DEG.toFixed(2)}°</b><br>` +
+    `Referans: 8 cm yükseklik → 3.7 cm taban boşluğu<br>` +
+    `Seçilen yükseklik (${heightCm} cm) için taban boşluğu: <b>${gap.toFixed(3)} cm</b>`;
+}
 
-    // Event Listener'lar
-    document.getElementById('boardWidth').addEventListener('input', calculateAll);
-    document.getElementById('bottomGap').addEventListener('input', calculateAll);
-    document.getElementById('wallAngle').addEventListener('input', calculateAll);
-    document.getElementById('measureDistance').addEventListener('input', calculateWallAngle);
+// ---------- Drawing ----------
+function drawGrid(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.strokeStyle = '#1e222e';
+  ctx.lineWidth = 1;
+  for(let x=0; x<=canvas.width; x+=GRID){
+    ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,canvas.height); ctx.stroke();
+  }
+  for(let y=0; y<=canvas.height; y+=GRID){
+    ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(canvas.width,y); ctx.stroke();
+  }
+}
 
-    // İlk yüklemede hesapla
-    calculateAll();
+function drawPolygon(){
+  drawGrid();
+  if(points.length === 0) return;
+
+  // segments
+  ctx.strokeStyle = '#3fb6ff';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(points[0].x, points[0].y);
+  for(let i=1;i<points.length;i++){ ctx.lineTo(points[i].x, points[i].y); }
+  if(closed && points.length>2){ ctx.lineTo(points[0].x, points[0].y); }
+  ctx.stroke();
+
+  // segment labels (length + number)
+  const n = points.length;
+  const segCount = closed ? n : n-1;
+  for(let i=0;i<segCount;i++){
+    const a = points[i];
+    const b = points[(i+1)%n];
+    const midx = (a.x+b.x)/2, midy = (a.y+b.y)/2;
+    const distPx = Math.hypot(b.x-a.x, b.y-a.y);
+    const cm = pxToCm(distPx);
+    ctx.fillStyle = '#0f1115';
+    const label = `#${i+1}  ${cm.toFixed(1)}cm`;
+    ctx.font = '600 11px Inter, sans-serif';
+    const w = ctx.measureText(label).width + 8;
+    ctx.fillRect(midx - w/2, midy-9, w, 16);
+    ctx.strokeStyle = '#2a2f3d';
+    ctx.strokeRect(midx - w/2, midy-9, w, 16);
+    ctx.fillStyle = '#3fb6ff';
+    ctx.textAlign = 'center';
+    ctx.fillText(label, midx, midy+3);
+  }
+
+  // vertices
+  points.forEach((p, idx)=>{
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 5, 0, Math.PI*2);
+    ctx.fillStyle = idx===0 ? '#ffb84f' : '#e6e8ee';
+    ctx.fill();
+    ctx.strokeStyle = '#0f1115';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  });
+
+  updateSegList();
+}
+
+function updateSegList(){
+  const list = document.getElementById('segList');
+  const n = points.length;
+  const segCount = closed ? n : Math.max(n-1,0);
+  if(segCount === 0){
+    list.innerHTML = '<div class="empty-msg" style="padding:8px 0;">Henüz segment yok</div>';
+    return;
+  }
+  let html = '';
+  for(let i=0;i<segCount;i++){
+    const a = points[i];
+    const b = points[(i+1)%n];
+    const distPx = Math.hypot(b.x-a.x, b.y-a.y);
+    const cm = pxToCm(distPx);
+    html += `<div><span>#${i+1}</span><span>${cm.toFixed(1)} cm</span></div>`;
+  }
+  list.innerHTML = html;
+}
+
+// ---------- Canvas interactions ----------
+canvas.addEventListener('click', (e)=>{
+  if(!drawMode || closed) return;
+  const rect = canvas.getBoundingClientRect();
+  const x = snap(e.clientX - rect.left);
+  const y = snap(e.clientY - rect.top);
+  points.push({x,y});
+  drawPolygon();
+});
+
+document.getElementById('btnDraw').addEventListener('click', function(){
+  drawMode = !drawMode;
+  this.classList.toggle('active', drawMode);
+});
+
+document.getElementById('btnClose').addEventListener('click', ()=>{
+  if(points.length > 2){
+    closed = true;
+    drawPolygon();
+  }
+});
+
+document.getElementById('btnUndo').addEventListener('click', ()=>{
+  if(closed){ closed = false; }
+  else { points.pop(); }
+  drawPolygon();
+});
+
+document.getElementById('btnClear').addEventListener('click', ()=>{
+  points = [];
+  closed = false;
+  document.getElementById('resultsArea').innerHTML =
+    '<div class="empty-msg">Poligonu kapatıp "Hesapla" ile sonuçları görüntüleyin.</div>';
+  drawPolygon();
+});
+
+// ---------- Height controls ----------
+document.querySelectorAll('#heightPresetRow button').forEach(btn=>{
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('#heightPresetRow button').forEach(b=>b.classList.remove('active'));
+    this.classList.add('active');
+    heightCm = parseFloat(this.dataset.h);
+    document.getElementById('manualHeight').value = heightCm;
+    updateBevelInfo();
+  });
+});
+
+document.getElementById('manualHeight').addEventListener('input', function(){
+  const v = parseFloat(this.value);
+  if(!isNaN(v) && v > 0){
+    heightCm = v;
+    document.querySelectorAll('#heightPresetRow button').forEach(b=>b.classList.remove('active'));
+    updateBevelInfo();
+  }
+});
+
+document.getElementById('scaleInput').addEventListener('input', function(){
+  const v = parseFloat(this.value);
+  if(!isNaN(v) && v > 0){
+    scaleCmPerCell = v;
+    drawPolygon();
+  }
+});
+
+// ---------- Angle & compound miter calculation ----------
+function computeResults(){
+  const n = points.length;
+  if(!closed || n < 3){
+    document.getElementById('resultsArea').innerHTML =
+      '<div class="empty-msg">Geçerli bir kapalı poligon çizin (en az 3 nokta) ve "Kapat" düğmesine basın.</div>';
+    return;
+  }
+
+  // Determine polygon orientation via shoelace formula
+  let area2 = 0;
+  for(let i=0;i<n;i++){
+    const a = points[i], b = points[(i+1)%n];
+    area2 += (a.x*b.y - b.x*a.y);
+  }
+  const clockwise = area2 < 0; // canvas y-down; negative sum => clockwise in screen coords
+
+  const rows = [];
+  for(let i=0;i<n;i++){
+    const prev = points[(i-1+n)%n];
+    const curr = points[i];
+    const next = points[(i+1)%n];
+
+    const v1x = prev.x - curr.x, v1y = prev.y - curr.y;
+    const v2x = next.x - curr.x, v2y = next.y - curr.y;
+
+    const dot = v1x*v2x + v1y*v2y;
+    const mag1 = Math.hypot(v1x,v1y), mag2 = Math.hypot(v2x,v2y);
+    if(mag1 === 0 || mag2 === 0) continue;
+
+    let angleRad = Math.acos(Math.max(-1, Math.min(1, dot/(mag1*mag2))));
+    let thetaDeg = angleRad * 180/Math.PI; // interior angle magnitude, 0-180
+
+    // cross product to determine turn direction (reflex vs convex) consistent with orientation
+    const cross = v1x*v2y - v1y*v2x;
+    const isReflexTurn = clockwise ? (cross < 0) : (cross > 0);
+    let interiorDeg = thetaDeg;
+    if(isReflexTurn){ interiorDeg = 360 - thetaDeg; }
+
+    // Compound miter angle: tan(beta) = cos(alpha) * tan(theta/2)
+    const thetaRad = interiorDeg * Math.PI/180;
+    const betaRad = Math.atan(Math.cos(ALPHA_RAD) * Math.tan(thetaRad/2));
+    const betaDeg = betaRad * 180/Math.PI;
+
+    rows.push({
+      corner: i+1,
+      theta: interiorDeg,
+      beta: Math.abs(betaDeg),
+      type: interiorDeg < 180 ? 'İç Köşe' : 'Dış Köşe'
+    });
+  }
+
+  let html = `<table>
+    <thead><tr><th>Köşe</th><th>Duvar Açısı (θ)</th><th>Tip</th><th>Gönye Açısı (β)</th></tr></thead>
+    <tbody>`;
+  rows.forEach(r=>{
+    html += `<tr>
+      <td class="num">#${r.corner}</td>
+      <td>${r.theta.toFixed(2)}°</td>
+      <td>${r.type}</td>
+      <td class="num">${r.beta.toFixed(2)}°</td>
+    </tr>`;
+  });
+  html += `</tbody></table>
+    <p class="hint" style="margin-top:14px;">
+      β açısı, testerenin yatay dönüş (miter) açısıdır. α = ${ALPHA_DEG.toFixed(2)}° dikey eğim (bevel) açısı,
+      seçilen pervaz yüksekliğinden bağımsız olarak sabit kabul edilmiştir.
+      Taban boşluğu (${heightCm} cm yükseklik için): ${gapForHeight(heightCm).toFixed(3)} cm.
+    </p>`;
+  document.getElementById('resultsArea').innerHTML = html;
+}
+
+document.getElementById('btnCalc').addEventListener('click', computeResults);
+
+// ---------- Init ----------
+updateBevelInfo();
+drawGrid();
 </script>
 
 </body>
